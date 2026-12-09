@@ -389,6 +389,9 @@ function SolarSystem() {
       <h2 id="solar-title" className="section-title">
         Works
       </h2>
+      <a className="solar-list-jump" href="#works-list">
+        作品一覧へ <span aria-hidden="true">↓</span>
+      </a>
       <p className="solar-lead">
         真ん中の太陽が、わたし自身。惑星ひとつが、作品ひとつ。作品が増えるたびに、太陽に近い惑星から色が灯っていきます。
         惑星はカーソルから逃げるので、ゆっくり近づいてクリック（スマホはタップ）してみてください。
@@ -428,7 +431,9 @@ function SolarSystem() {
           ))}
       </div>
 
-      <h3 className="solar-list-title">太陽と惑星の一覧</h3>
+      <h3 id="works-list" className="solar-list-title" tabIndex={-1}>
+        太陽と惑星の一覧
+      </h3>
       <ul className="solar-list">
         <li>
           <Link className="solar-item" to="/about">

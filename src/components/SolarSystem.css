@@ -3,6 +3,22 @@
   color: var(--text-sub);
 }
 
+/* ---------- 作品一覧へのショートカット ---------- */
+.solar-list-jump {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-bottom: 12px;
+  color: var(--blue);
+  font-weight: 600;
+  text-underline-offset: 3px;
+}
+
+.solar-list-jump:hover {
+  text-decoration-thickness: 2px;
+}
+
 /* ---------- 一時停止ボタン ---------- */
 .solar-toolbar {
   display: flex;
@@ -57,6 +73,7 @@
 
 /* ---------- 作品一覧（普通の入り口） ---------- */
 .solar-list-title {
+  scroll-margin-top: 16px;
   margin-bottom: 12px;
   font-size: 18px;
 }
