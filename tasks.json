@@ -1,0 +1,123 @@
+{
+  "rules": [
+    "AIが変えてよいのは status・passes・evidence の3項目だけ。id・task・dependencies は変えない。",
+    "タスクの削除は禁止。不要になったら status を \"cancelled\" にし、理由を evidence に書く（作者の承認後）。",
+    "タスクの追加は、計画役が案を出し、作者の承認後に行う。",
+    "status は todo / in_progress / blocked / done / cancelled のどれか。",
+    "passes を true にできるのは評価役だけ。evals/acceptance.md の全項目が合格で、evidence に証拠の場所があるときだけ。",
+    "dependencies のタスクがすべて done かつ passes:true になるまで、そのタスクを始めない。",
+    "task が [human] で始まるタスクは、AIが代わりに行わない。"
+  ],
+  "tasks": [
+    {
+      "id": "T001",
+      "task": "[human] ハーネス一式を置いた feature/harness ブランチの develop 向けプルリクエストを、作者が確認してマージする（ファイルの配置とプルリクエストの作成はClaudeが実施）",
+      "status": "in_progress",
+      "passes": false,
+      "evidence": [
+        "feature/harness ブランチ（develop から作成）にハーネス一式を配置し、develop 向けプルリクエストを作成した。マージは未実施。"
+      ],
+      "dependencies": []
+    },
+    {
+      "id": "T002",
+      "task": "[計画役] my-siteの現状スナップショットを作る（フォルダ構成、package.jsonのスクリプト、依存パッケージ、npm run build と npm run lint の結果）。ファイルは変えない。成果物：reports/snapshot-YYYYMMDD.md",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T001"
+      ]
+    },
+    {
+      "id": "T003",
+      "task": "[評価役] T002のスナップショットが実物と一致するか確認する。成果物：reports/review-T002.md",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T002"
+      ]
+    },
+    {
+      "id": "T004",
+      "task": "[計画役] 改善提案レポートを作る（最大10件、requirements.mdの6項目つき）。成果物：reports/proposal-YYYYMMDD.md",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T003"
+      ]
+    },
+    {
+      "id": "T005",
+      "task": "[評価役] T004の提案レポートを acceptance.md の R1〜R6 で検品する。成果物：reports/review-T004.md",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T004"
+      ]
+    },
+    {
+      "id": "T006",
+      "task": "[human] 提案の中から着手する改善を1件選ぶ",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T005"
+      ]
+    },
+    {
+      "id": "T007",
+      "task": "[計画役] 選ばれた改善の実装手順を書く。成果物：reports/plan-T008.md",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T006"
+      ]
+    },
+    {
+      "id": "T008",
+      "task": "[実行役] plan-T008.md どおりに作業ブランチで実装し、build と lint のログを保存する",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T007"
+      ]
+    },
+    {
+      "id": "T009",
+      "task": "[評価役] T008を acceptance.md の C1〜C8 で検品する。成果物：reports/review-T008.md",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T008"
+      ]
+    },
+    {
+      "id": "T010",
+      "task": "[human] T009が合格なら、push・develop 向けプルリクエストの作成・developへのマージを判断する（develop → main は別のプルリクエスト）",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T009"
+      ]
+    },
+    {
+      "id": "T011",
+      "task": "[計画役] 1周目の振り返りをして、守るべきルールを docs/lessons.md に追記する",
+      "status": "todo",
+      "passes": false,
+      "evidence": [],
+      "dependencies": [
+        "T010"
+      ]
+    }
+  ]
+}
