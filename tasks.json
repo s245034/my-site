@@ -12,19 +12,24 @@
     {
       "id": "T001",
       "task": "[human] ハーネス一式を置いた feature/harness ブランチの develop 向けプルリクエストを、作者が確認してマージする（ファイルの配置とプルリクエストの作成はClaudeが実施）",
-      "status": "in_progress",
+      "status": "done",
       "passes": false,
       "evidence": [
-        "feature/harness ブランチ（develop から作成）にハーネス一式を配置し、develop 向けプルリクエストを作成した。マージは未実施。"
+        "feature/harness ブランチ（develop から作成）にハーネス一式を配置し、develop 向けプルリクエストを作成した。マージは未実施。",
+        "2026-12-14: 作者が PR #12（feature/harness → develop）をマージした（develop のコミット 7da2c77）。develop → main も PR #13 でマージ済み。"
       ],
       "dependencies": []
     },
     {
       "id": "T002",
       "task": "[計画役] my-siteの現状スナップショットを作る（フォルダ構成、package.jsonのスクリプト、依存パッケージ、npm run build と npm run lint の結果）。ファイルは変えない。成果物：reports/snapshot-YYYYMMDD.md",
-      "status": "todo",
+      "status": "done",
       "passes": false,
-      "evidence": [],
+      "evidence": [
+        "2026-12-14: reports/snapshot-20261214.md を作成（feature/T002-snapshot、develop 7da2c77 から）。",
+        "npm run lint 成功（エラー0件）、npm run build 成功。出力は reports/snapshot-20261214.md の4章に貼った。",
+        "2026-12-14: 作者の承認を得て commit・push し、develop 向けプルリクエストを作成。マージは作者。"
+      ],
       "dependencies": [
         "T001"
       ]
