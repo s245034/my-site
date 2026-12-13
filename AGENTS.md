@@ -56,6 +56,7 @@ git push
 - `docs/voice.md` — 文章の書き方（作者への報告、レポート）
 - `evals/acceptance.md` — 合格条件（評価役は必読）
 - `docs/lessons.md` — 過去の失敗から作ったルール
+- `docs/codex-review.md` — 評価役（Codex）への頼み方。作者がCodexに貼る文面
 
 ## 3. 役割（同時に2つの役をしない）
 | 役 | 担当 | 成果物 |
@@ -63,6 +64,7 @@ git push
 | 計画役 | 調べて、タスクと手順を決める。コードは書かない | `reports/` の計画・提案、`tasks.json` への追加案 |
 | 実行役 | 決まったタスクを1つだけ実装する | 作業ブランチのコミット、ビルド・lintのログ |
 | 評価役 | `evals/acceptance.md` で合否を判定する。直さない | `reports/review-*.md`（合否と証拠） |
+評価役は原則 Codex が担当する。Codex は作者が自分で起動し、`docs/codex-review.md` の頼み方を貼って頼む。Claude は評価役をしない（例外は `docs/requirements.md` の「評価役」の欄）。
 詳細は `docs/requirements.md` の「役割」の章。
 
 ## 4. 正しい情報源（食い違ったらこの順で優先）
