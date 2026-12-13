@@ -38,11 +38,14 @@
 - 完了条件：ビルドとlintが通り、ログを保存し、progress.mdを更新した（合否は評価役が決める）
 
 ### 評価役
+- 担当するAI：原則 Codex。作る側（Claude Code）とは別の会社のAIなので、同じ見落としをしにくい。Codex は自動では動かないので、作者が起動して `docs/codex-review.md` の頼み方を貼る。
+- Claude は評価役をしない。例外は、作者がその回に Claude へ評価役をはっきり頼んだときだけ。そのときも実行役とは別の新しいセッションで行い、自分が作成・実装したものは評価しない。
 - 担当する：`evals/acceptance.md` に沿って合否を判定し、証拠を残す
 - 担当しない：コードを直すこと（直すべき点は指摘だけ）、合格基準の変更
 - 最初に読む：AGENTS.md → safety.md → evals/acceptance.md → 対象タスクの plan と差分
 - 使える道具：ファイルの読み取り、`git diff`、`npm run build` / `npm run lint` の再実行、スクリーンショット確認
-- 返す成果物：`reports/review-<タスクID>.md`（合否・チェック表・証拠の場所）
+- 返す成果物：`reports/review-<評価対象のタスクID>.md`（合否・チェック表・証拠の場所。ファイル名は評価役タスクの task 欄に書かれたものを使う。例：T003 なら `reports/review-T002.md`）
+- 変えてよいもの：評価レポートの作成、tasks.json の評価役タスクと評価対象タスクの `passes`・`evidence`、評価役タスクの `status`、progress.md の作業ログ1行（細かい決まりは `docs/codex-review.md`）
 - 完了条件：全チェック項目に「合格／不合格／確認不可」と証拠が書かれている
 
 ## 仮定（実物で確認したら書き直す）
