@@ -1,12 +1,16 @@
 {
   "rules": [
-    "AIが変えてよいのは status・passes・evidence の3項目だけ。id・task・dependencies は変えない。",
+    "AIが変えてよいのは status・passes・evidence の3項目だけ。id・task・dependencies は変えない。evidence は追記だけ（今ある行は消さない）。",
     "タスクの削除は禁止。不要になったら status を \"cancelled\" にし、理由を evidence に書く（作者の承認後）。",
     "タスクの追加は、計画役が案を出し、作者の承認後に行う。",
-    "status は todo / in_progress / blocked / done / cancelled のどれか。",
-    "passes を true にできるのは評価役だけ。evals/acceptance.md の全項目が合格で、evidence に証拠の場所があるときだけ。",
-    "dependencies のタスクがすべて done かつ passes:true になるまで、そのタスクを始めない。",
-    "task が [human] で始まるタスクは、AIが代わりに行わない。"
+    "status は todo / in_progress / blocked / done / cancelled のどれか。done は「提出した」（人の作業なら「実物の記録で終わったと確かめた」）という意味で、合格とは別。",
+    "成果物を提出したら、evidence に「提出: <commit>（対象: <ファイル>、<ファイル>）」を1行書く。",
+    "passes は、評価で合格した計画役・実行役の成果物にだけ true になる。書き込むのは評価レポートを写す node scripts/harness.mjs record だけ。人の作業と評価役のタスクには passes を使わない（false のまま）。",
+    "始めてよい条件：評価役のタスクは、評価する相手が done（提出済み）なら始めてよい。それ以外のタスクは、依存先がすべて「完了」なら始めてよい。完了とは、人の作業は done、計画役・実行役の作業は done かつ passes:true（合格のあとで中身が変わっていない）、評価役のタスクは done かつ評価した相手が合格。",
+    "評価で不合格なら、相手のタスクを in_progress に戻す（差し戻し）。確認不可なら done のまま、足りない証拠をそろえて再評価する。",
+    "T012 以降の新しいタスクは、評価役のタスクを別に作らない。各タスクの中で「提出 → 独立した評価者が評価 → record」を行う。",
+    "task が [human] で始まるタスクは、AIが代わりに行わない。",
+    "今の状態と次の作業は node scripts/harness.mjs next で出す。progress.md や記憶と食い違ったら、実物（tasks.json・評価レポート・git）が正しい。"
   ],
   "tasks": [
     {
@@ -16,7 +20,8 @@
       "passes": false,
       "evidence": [
         "feature/harness ブランチ（develop から作成）にハーネス一式を配置し、develop 向けプルリクエストを作成した。マージは未実施。",
-        "2026-12-14: 作者が PR #12（feature/harness → develop）をマージした（develop のコミット 7da2c77）。develop → main も PR #13 でマージ済み。"
+        "2026-12-14: 作者が PR #12（feature/harness → develop）をマージした（develop のコミット 7da2c77）。develop → main も PR #13 でマージ済み。",
+        "確認（2026-12-14）: GitHub の記録で PR #12（feature/harness → develop）は 2026-12-13T19:48:52Z にマージ済み、マージcommit 7da2c77。人の作業なので done で完了（passes は使わない）。"
       ],
       "dependencies": []
     },
@@ -28,7 +33,9 @@
       "evidence": [
         "2026-12-14: reports/snapshot-20261214.md を作成（feature/T002-snapshot、develop 7da2c77 から）。",
         "npm run lint 成功（エラー0件）、npm run build 成功。出力は reports/snapshot-20261214.md の4章に貼った。",
-        "2026-12-14: 作者の承認を得て commit・push し、develop 向けプルリクエストを作成。マージは作者。"
+        "2026-12-14: 作者の承認を得て commit・push し、develop 向けプルリクエストを作成。マージは作者。",
+        "提出: 42ce323（対象: reports/snapshot-20261214.md）",
+        "確認（2026-12-14）: PR #15 で develop に取り込み済み（ca431aa）。未評価。スナップショットが調べた版は 7da2c77。"
       ],
       "dependencies": [
         "T001"
